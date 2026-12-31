@@ -38,6 +38,7 @@ Then open http://localhost:8000/tower-of-babble/. Opening `index.html` straight 
 Worth knowing before you edit `index.html`:
 
 - `STARTERS` is the list of daily words. The day picks the word, so adding or removing one changes which word falls on which day.
+- Every colour has a name in `:root` near the top. Dark mode follows the player's device and gives the same names night colours, so a new colour needs both.
 - `limit` sets how far the tower can lean before it falls.
 - Players' towers are saved in their browser under `babble2`. Changing that name wipes everyone's progress.
 - `/track.js` is haseebnain.com's visitor counter. It only loads on the website.
