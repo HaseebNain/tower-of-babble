@@ -5,8 +5,12 @@
 <meta property="og:title" content="Tower of Babble">
 <meta property="og:description" content="A daily word game. How high can you stack words before the tower falls?">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://haseebnain.com/tower-of-babble/index.html">
+<meta property="og:url" content="https://haseebnain.com/tower-of-babble/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f0deb3'/%3E%3Cpath d='M12 5h8v7h-8zM9 12h14v7H9zM5 19h22v8H5z' fill='%23ab3a22' stroke='%232a170b' stroke-width='1.6'/%3E%3C/svg%3E">
+<script>
+// Keep the address clean: /tower-of-babble/, also for old links that end in index.html
+if(/\/index\.html$|[^/]$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/\/index\.html$|$/,'/')+location.search+location.hash);
+</script>
 <base href="/tower-of-babble/"><!-- so the files load with or without the final slash in the address -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f0deb3" media="(prefers-color-scheme:light)">
