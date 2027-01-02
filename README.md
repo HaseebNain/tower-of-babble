@@ -41,4 +41,4 @@ Worth knowing before you edit `index.html`:
 - Every colour has a name in `:root` near the top. Dark mode follows the player's device and gives the same names night colours, so a new colour needs both.
 - `limit` sets how far the tower can lean before it falls.
 - Players' towers are saved in their browser under `babble2`. Changing that name wipes everyone's progress.
-- `/track.js` is haseebnain.com's visitor counter. It only loads on the website.
+- `/track.js` is haseebnain.com's visitor counter. It only loads on the website. `tell()` lets it know when a tower is started and finished, for haseebnain.com/stats.

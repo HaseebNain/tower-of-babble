@@ -222,8 +222,10 @@ function lean(L){
 }
 const falls=(v,h,f)=>Math.abs(v)>=limit(h,f);
 const ended=()=>!!game().fell;
+// Tells the website's visitor counter (/track.js) how the game is going. Nobody listens anywhere else.
+const tell=(what,more,n)=>document.dispatchEvent(new CustomEvent('track',{detail:[what,(practice?'practice ':'daily ')+more,n]}));
 // fell holds the word that toppled the tower, or {} when the player toppled it
-function finish(v){was=size;game().fell=v;note='';cur='';pick=null;dropped=true;standing=false;if(levels().length>best){best=levels().length;game().best=true}save()}
+function finish(v){tell('end',v.out?'stuck':v.w?'fell':'toppled',levels().length);was=size;game().fell=v;note='';cur='';pick=null;dropped=true;standing=false;if(levels().length>best){best=levels().length;game().best=true}save()}
 // The letters that can still be built on, as in "an A, R or M"
 function needs(){
   const shut=spent(),open=[...new Set(top().w)].filter(c=>!shut.has(c)).map(c=>c.toUpperCase());
@@ -243,7 +245,7 @@ function submit(){
   sure=false;
   if(p)note=p;
   else{
-    const v=join(cur);
+    const v=join(cur);if(!levels().length)tell('start','');
     const b=lean([...levels(),v]),h=levels().length+1;
     const f=reach([...levels(),v]);
     if(falls(b,h,f))finish({...v,v:b,max:limit(h,f)});
